@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>택배 송장 변환기 — 스마트스토어·쿠팡 주문 엑셀 합포장 자동 정리</title>
+<meta name="description" content="여러 판매처 주문 엑셀을 합포장해서 택배사 업로드 파일로, 송장번호는 다시 일괄발송 파일로. 월 구독 없이 한 번 구매, 설치 없음, 파일 외부 전송 없음.">
+<style>
+  :root { --ink:#15181c; --mute:#5b6470; --line:#e3e6ea; --bg:#fafaf8; --acc:#0b6bcb; --acc2:#e9f2fc; }
+  * { box-sizing:border-box; }
+  body { word-break:keep-all; margin:0; font:16px/1.7 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header { padding:64px 0 40px; }
+  .tag { display:inline-block; background:var(--acc2); color:var(--acc); font-size:13px; font-weight:600; padding:3px 10px; border-radius:99px; }
+  h1 { font-size:clamp(28px, 5vw, 42px); line-height:1.3; margin:14px 0 12px; letter-spacing:-0.5px; }
+  .lead { font-size:18px; color:var(--mute); margin:0 0 28px; max-width:640px; }
+  .cta { display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:8px; font-weight:600; text-decoration:none; }
+  .btn.main { background:var(--acc); color:#fff; } .btn.sub { border:1px solid var(--line); color:var(--ink); background:#fff; }
+  .facts { display:flex; gap:22px; flex-wrap:wrap; margin-top:22px; color:var(--mute); font-size:14px; }
+  .facts b { color:var(--ink); }
+  section { padding:48px 0; border-top:1px solid var(--line); }
+  h2 { font-size:24px; margin:0 0 20px; letter-spacing:-0.3px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:0; color:var(--mute); font-size:15px; }
+  ol.steps { padding-left:20px; } ol.steps li { margin-bottom:8px; }
+  .shot { width:100%; border:1px solid var(--line); border-radius:10px; margin-top:18px; }
+  .price .card { display:flex; flex-direction:column; }
+  .price .amt { font-size:26px; font-weight:700; margin:6px 0 10px; }
+  .price ul { padding-left:18px; margin:0 0 14px; color:var(--mute); font-size:15px; flex:1; }
+  .price .best { border:2px solid var(--acc); }
+  details { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:8px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--mute); margin:8px 0 0; }
+  footer { padding:32px 0 48px; color:var(--mute); font-size:13px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">소규모 온라인 셀러용</span>
+    <h1>스마트스토어·쿠팡 주문 엑셀,<br>합포장해서 택배사 파일로 한 번에.</h1>
+    <p class="lead">매일 아침 하던 엑셀 복사·붙여넣기, 같은 손님 주문 두 상자로 보내기, 송장번호 다시 옮겨 적기를 끝내세요. 월 구독 없이 한 번 구매하면 됩니다.</p>
+    <div class="cta">
+      <a class="btn main" href="demo.html">무료 체험판 바로 써보기</a>
+      <a class="btn sub" href="#price">가격 보기</a>
+    </div>
+    <div class="facts">
+      <span><b>설치 없음</b> · 브라우저 파일 하나</span>
+      <span><b>외부 전송 없음</b> · 주문 정보가 내 컴퓨터 밖으로 안 나감</span>
+      <span><b>월 구독 없음</b> · 1회 구매</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>이런 일, 매일 하고 계신가요?</h2>
+    <div class="grid">
+      <div class="card"><h3>판매처마다 다른 엑셀</h3><p>스마트스토어는 '수취인명', 쿠팡은 '수취인이름'. 열 이름도 순서도 달라서 매번 복붙으로 맞춥니다.</p></div>
+      <div class="card"><h3>같은 손님인데 두 상자</h3><p>한 사람이 두 판매처나 두 번에 걸쳐 주문하면 택배비가 두 번 나갑니다. 일일이 찾아서 묶기 번거롭죠.</p></div>
+      <div class="card"><h3>비밀번호 걸린 파일</h3><p>스마트스토어 주문 엑셀은 열 때마다 비밀번호를 풀고 다시 저장해야 다른 프로그램에 넣을 수 있습니다.</p></div>
+      <div class="card"><h3>송장번호 되돌려 넣기</h3><p>택배사에서 받은 송장번호를 주문번호마다 다시 옮겨 일괄발송 파일을 만듭니다.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3단계면 끝납니다</h2>
+    <ol class="steps">
+      <li><b>주문 파일을 모두 올립니다.</b> 여러 판매처 파일을 한 번에 올리고, 비밀번호가 걸린 파일은 비밀번호만 넣으면 됩니다. 열 이름은 자동으로 알아봅니다.</li>
+      <li><b>합포장 → 택배 업로드 파일을 받습니다.</b> 받는분·연락처·주소가 같은 주문은 한 상자로 묶고, 품목명은 "수면양말 (검정) x2 / 털모자"처럼 정리됩니다. 열 이름과 순서는 쓰시는 택배사 양식에 맞게 바꿀 수 있습니다.</li>
+      <li><b>택배사 결과 파일을 올리면 일괄발송 파일이 나옵니다.</b> 송장번호를 원래 주문번호마다 다시 펼쳐 줍니다.</li>
+    </ol>
+    <img class="shot" src="screenshot.png" alt="택배 송장 변환기 화면: 두 판매처 주문 22건이 12상자로 합포장된 결과">
+    <p style="color:var(--mute);font-size:14px">화면 예시: 스마트스토어(비밀번호 파일) + 쿠팡 주문 22건 → 12상자. 체험판에 아래 샘플 파일을 넣어 똑같이 해보실 수 있습니다.<br>
+    샘플: <a href="samples/스마트스토어_주문_비번1234.xlsx">스마트스토어 주문(비밀번호 1234)</a> · <a href="samples/쿠팡_주문.xlsx">쿠팡 주문</a> (가짜 데이터)</p>
+  </section>
+
+  <section id="price" class="price">
+    <h2>가격</h2>
+    <div class="grid">
+      <div class="card"><h3>정식판</h3><div class="amt">9,900원 <small style="font-size:14px;color:var(--mute);font-weight:400">출시가</small></div>
+        <ul><li>주문 건수 제한 없음</li><li>판매처 수 제한 없음</li><li>평생 사용, 월 구독 없음</li><li>윈도우·맥 브라우저에서 동작</li></ul>
+        <a class="btn main" href="#buy">구매하기</a></div>
+      <div class="card best"><h3>정식판 + 맞춤 세팅</h3><div class="amt">39,000원</div>
+        <ul><li>정식판 포함</li><li>쓰시는 택배사 업로드 양식에 맞춰 설정</li><li>쓰시는 판매처 엑셀로 동작 확인</li><li>1주일 메시지 지원</li></ul>
+        <a class="btn main" href="#buy">구매하기</a></div>
+      <div class="card"><h3>맞춤 자동화 개발</h3><div class="amt">150,000원~</div>
+        <ul><li>재고·정산표 자동 정리 등 엑셀 반복 업무</li><li>작업 범위 확인 후 견적</li><li>보통 3~5일 안에 완성</li></ul>
+        <a class="btn sub" href="#buy">문의하기</a></div>
+    </div>
+    <p id="buy" style="color:var(--mute);font-size:14px;margin-top:14px">구매·문의: <a href="#">준비 중</a></p>
+  </section>
+
+  <section>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>주문 정보(개인정보)가 어딘가로 전송되나요?</summary><p>아닙니다. 모든 처리는 내 컴퓨터의 브라우저 안에서 일어나고, 파일은 어떤 서버로도 업로드되지 않습니다. 인터넷 연결을 끊고 써도 동작합니다.</p></details>
+    <details><summary>어떤 판매처·택배사를 지원하나요?</summary><p>열 이름을 자동으로 알아보므로 스마트스토어, 쿠팡을 비롯해 엑셀(xlsx·xls·csv)로 주문을 내려받는 대부분의 판매처에서 쓸 수 있습니다. 자동 인식이 틀리면 화면에서 열을 직접 고르면 됩니다. 택배사 업로드 양식은 열 이름과 순서를 자유롭게 설정할 수 있습니다. 3단계 일괄발송 파일은 스마트스토어 양식(상품주문번호·택배사·송장번호)을 기준으로 만들어지며, 다른 판매처 양식은 맞춤 세팅으로 맞춰 드립니다.</p></details>
+    <details><summary>설치해야 하나요? 맥에서도 되나요?</summary><p>설치는 없습니다. 받은 HTML 파일을 크롬·엣지·사파리로 열면 됩니다.</p></details>
+    <details><summary>판매처 계정이나 API 키를 넘겨야 하나요?</summary><p>필요 없습니다. 판매처에서 내려받은 엑셀만 있으면 됩니다.</p></details>
+    <details><summary>체험판과 정식판의 차이는요?</summary><p>기능은 같고, 체험판은 한 번에 주문 20건까지만 처리합니다.</p></details>
+  </section>
+</div>
+<footer><div class="wrap">택배 송장 변환기 · 스마트스토어, 쿠팡은 각 회사의 상표이며 이 도구는 해당 회사와 관계가 없습니다.</div></footer>
+</body>
+</html>
