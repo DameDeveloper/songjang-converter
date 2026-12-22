@@ -14,101 +14,162 @@
 <meta property="og:image:width" content="1304">
 <meta property="og:image:height" content="976">
 <style>
-  :root { --ink:#15181c; --mute:#5b6470; --line:#e3e6ea; --bg:#fafaf8; --acc:#0b6bcb; --acc2:#e9f2fc; }
+  :root { --ink:#14202e; --mute:#54606f; --line:#e1e6ec; --bg:#f6f8fb; --acc:#0b6bcb; --acc-d:#0a56a3; --acc2:#e8f1fb; --warm:#ffd23f; }
   * { box-sizing:border-box; }
-  body { word-break:keep-all; margin:0; font:16px/1.7 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color:var(--ink); background:var(--bg); }
-  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
-  header { padding:64px 0 40px; }
-  .tag { display:inline-block; background:var(--acc2); color:var(--acc); font-size:13px; font-weight:600; padding:3px 10px; border-radius:99px; }
-  h1 { font-size:clamp(28px, 5vw, 42px); line-height:1.3; margin:14px 0 12px; letter-spacing:-0.5px; }
-  .lead { font-size:18px; color:var(--mute); margin:0 0 28px; max-width:640px; }
+  html { scroll-behavior:smooth; }
+  body { word-break:keep-all; margin:0; font:16px/1.7 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; color:var(--ink); background:var(--bg); }
+  a { color:var(--acc); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .top { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .top .wrap { display:flex; align-items:center; justify-content:space-between; height:56px; }
+  .top b { font-size:16px; letter-spacing:-.3px; }
+  .btn { display:inline-block; padding:13px 24px; border-radius:10px; font-weight:700; text-decoration:none; text-align:center; }
+  .btn.sm { padding:8px 16px; font-size:14px; }
+  .btn.main { background:var(--acc); color:#fff; } .btn.main:hover { background:var(--acc-d); }
+  .btn.sub { border:1px solid var(--line); color:var(--ink); background:#fff; }
+  .hero { background:var(--acc); color:#fff; }
+  .hero .wrap { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr); gap:36px; align-items:center; padding-top:64px; padding-bottom:64px; }
+  .tag { display:inline-block; background:#fff; color:var(--acc); font-size:13px; font-weight:700; padding:4px 12px; border-radius:99px; }
+  h1 { overflow-wrap:break-word; font-size:clamp(26px, 3.2vw, 38px); line-height:1.25; margin:16px 0 14px; letter-spacing:-1px; font-weight:800; }
+  .lead { font-size:18px; color:#e3eefb; margin:0 0 26px; }
   .cta { display:flex; gap:10px; flex-wrap:wrap; }
-  .btn { display:inline-block; padding:13px 22px; border-radius:8px; font-weight:600; text-decoration:none; }
-  .btn.main { background:var(--acc); color:#fff; } .btn.sub { border:1px solid var(--line); color:var(--ink); background:#fff; }
-  .facts { display:flex; gap:22px; flex-wrap:wrap; margin-top:22px; color:var(--mute); font-size:14px; }
-  .facts b { color:var(--ink); }
-  section { padding:48px 0; border-top:1px solid var(--line); }
-  h2 { font-size:24px; margin:0 0 20px; letter-spacing:-0.3px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; }
-  .card h3 { margin:0 0 6px; font-size:16px; }
+  .hero .btn.main { background:#fff; color:var(--acc); } .hero .btn.main:hover { background:#eef5fd; }
+  .hero .btn.sub { background:transparent; color:#fff; border:2px solid rgba(255,255,255,.7); }
+  .flow { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:26px; font-size:14px; font-weight:700; }
+  .flow span { background:rgba(255,255,255,.16); padding:6px 12px; border-radius:8px; }
+  .flow i { font-style:normal; opacity:.8; }
+  .frame { background:#fff; border-radius:14px; padding:10px; box-shadow:0 18px 40px rgba(5,40,90,.35); }
+  .res { border:1px solid var(--line); border-radius:8px; overflow:hidden; color:var(--ink); }
+  .res-h { background:var(--acc2); padding:16px 18px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; }
+  .res-h b { font-size:30px; letter-spacing:-1px; color:var(--acc); } .res-h i { font-style:normal; font-size:22px; color:var(--mute); }
+  .res-h span { width:100%; font-size:14px; color:var(--mute); }
+  .res-r { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 18px; border-top:1px solid var(--line); }
+  .res-r b { display:block; font-size:16px; } .res-r small { color:var(--mute); font-size:14px; } .res-r em { font-style:normal; font-size:13px; color:var(--acc); font-weight:700; white-space:nowrap; }
+  .frame figcaption { color:var(--mute); font-size:13px; padding:8px 4px 2px; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:14px; padding:26px 0; }
+  .facts div { font-size:15px; color:var(--mute); } .facts b { display:block; color:var(--ink); font-size:16px; }
+  .facts b::before { content:"✓ "; color:var(--acc); }
+  section { padding:56px 0; }
+  section.alt { background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  h2 { font-size:28px; margin:0 0 24px; letter-spacing:-.6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; }
+  section.alt .card { background:var(--bg); }
+  .card h3 { margin:0 0 8px; font-size:17px; }
   .card p { margin:0; color:var(--mute); font-size:15px; }
-  ol.steps { padding-left:20px; } ol.steps li { margin-bottom:8px; }
-  .shot { width:100%; border:1px solid var(--line); border-radius:10px; margin-top:18px; }
-  .price .card { display:flex; flex-direction:column; }
-  .price .amt { font-size:26px; font-weight:700; margin:6px 0 10px; }
-  .price ul { padding-left:18px; margin:0 0 14px; color:var(--mute); font-size:15px; flex:1; }
-  .price .best { border:2px solid var(--acc); }
-  details { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:8px; }
-  summary { cursor:pointer; font-weight:600; }
-  details p { color:var(--mute); margin:8px 0 0; }
-  footer { padding:32px 0 48px; color:var(--mute); font-size:13px; border-top:1px solid var(--line); }
+  .g2 { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .num { width:34px; height:34px; border-radius:50%; background:var(--acc); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .shot { width:100%; max-width:760px; display:block; margin:26px auto 0; border:1px solid var(--line); border-radius:12px; }
+  .note { color:var(--mute); font-size:14px; }
+  .price .card { display:flex; flex-direction:column; position:relative; }
+  .price .amt { font-size:30px; font-weight:800; margin:6px 0 12px; letter-spacing:-.5px; }
+  .price .amt small { font-size:14px; color:var(--mute); font-weight:500; }
+  .price ul { padding-left:18px; margin:0 0 18px; color:var(--mute); font-size:15px; flex:1; }
+  .price .best { border:2px solid var(--acc); box-shadow:0 10px 26px rgba(11,107,203,.14); }
+  .price .badge { position:absolute; top:-13px; left:18px; background:var(--warm); color:#3a2c00; font-size:12px; font-weight:800; padding:3px 10px; border-radius:99px; }
+  details { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:700; }
+  details p { color:var(--mute); margin:10px 0 0; }
+  .final { background:var(--ink); color:#fff; text-align:center; padding:52px 0; }
+  .final h2 { margin-bottom:10px; } .final p { color:#b9c4d2; margin:0 0 22px; }
+  .final .btn.main { background:var(--warm); color:#2d2300; }
+  footer { padding:28px 0 44px; color:var(--mute); font-size:13px; }
+  @media (max-width:760px) { .g2 { grid-template-columns:1fr; } .hero .wrap>div, .grid>* { min-width:0; } .flow span { padding:5px 9px; } .hero .wrap { grid-template-columns:1fr; padding-top:40px; padding-bottom:44px; } section { padding:44px 0; } .cta .btn { flex:1 1 100%; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<div class="top"><div class="wrap"><b>택배 송장 변환기</b><a class="btn main sm" href="https://kmong.com/gig/960116">크몽에서 구매</a></div></div>
+
+<div class="hero"><div class="wrap">
+  <div>
     <span class="tag">소규모 온라인 셀러용</span>
-    <h1>스마트스토어·쿠팡 주문 엑셀,<br>합포장해서 택배사 파일로 한 번에.</h1>
+    <h1><span style="display:inline-block">스마트스토어·쿠팡 주문 엑셀,</span> <span style="display:inline-block">합포장해서 택배사 파일로 한 번에.</span></h1>
     <p class="lead">매일 아침 하던 엑셀 복사·붙여넣기, 같은 손님 주문 두 상자로 보내기, 송장번호 다시 옮겨 적기를 끝내세요. 월 구독 없이 한 번 구매하면 됩니다.</p>
     <div class="cta">
       <a class="btn main" href="demo.html">무료 체험판 바로 써보기</a>
-      <a class="btn sub" href="#price">가격 보기</a>
+      <a class="btn sub" href="https://kmong.com/gig/960116">크몽에서 구매하기</a>
     </div>
-    <div class="facts">
-      <span><b>설치 없음</b> · 브라우저 파일 하나</span>
-      <span><b>외부 전송 없음</b> · 주문 정보가 내 컴퓨터 밖으로 안 나감</span>
-      <span><b>월 구독 없음</b> · 1회 구매</span>
+    <div class="flow"><span>주문 엑셀</span><i>→</i><span>합포장</span><i>→</i><span>택배사 파일</span><i>→</i><span>송장 일괄발송</span></div>
+  </div>
+  <figure class="frame" style="margin:0">
+    <div class="res">
+      <div class="res-h"><b>22건</b><i>→</i><b>12상자</b><span>합포장으로 택배 10건 절감</span></div>
+      <div class="res-r"><div><b>홍길동</b><small>수면양말 (검정) / 털모자 / 장갑 (L)</small></div><em>수량 3</em></div>
+      <div class="res-r"><div><b>김하늘</b><small>수면양말 (회색) x2 / 장갑 (L)</small></div><em>수량 3</em></div>
+      <div class="res-r"><div><b>박서준</b><small>수면양말 (검정) x3 / 장갑 (L)</small></div><em>수량 4</em></div>
     </div>
-  </header>
+    <figcaption>샘플 데이터(가짜)로 만든 합포장 결과 화면의 일부</figcaption>
+  </figure>
+</div></div>
 
-  <section>
+<div class="wrap">
+  <div class="facts">
+    <div><b>설치 없음</b>브라우저에서 여는 파일 하나</div>
+    <div><b>외부 전송 없음</b>주문 정보가 내 컴퓨터 밖으로 나가지 않음</div>
+    <div><b>월 구독 없음</b>한 번 구매하면 계속 사용</div>
+  </div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
     <h2>이런 일, 매일 하고 계신가요?</h2>
-    <div class="grid">
+    <div class="grid g2">
       <div class="card"><h3>판매처마다 다른 엑셀</h3><p>스마트스토어는 '수취인명', 쿠팡은 '수취인이름'. 열 이름도 순서도 달라서 매번 복붙으로 맞춥니다.</p></div>
       <div class="card"><h3>같은 손님인데 두 상자</h3><p>한 사람이 두 판매처나 두 번에 걸쳐 주문하면 택배비가 두 번 나갑니다. 일일이 찾아서 묶기 번거롭죠.</p></div>
       <div class="card"><h3>비밀번호 걸린 파일</h3><p>스마트스토어 주문 엑셀은 열 때마다 비밀번호를 풀고 다시 저장해야 다른 프로그램에 넣을 수 있습니다.</p></div>
       <div class="card"><h3>송장번호 되돌려 넣기</h3><p>택배사에서 받은 송장번호를 주문번호마다 다시 옮겨 일괄발송 파일을 만듭니다.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
+<section>
+  <div class="wrap">
     <h2>3단계면 끝납니다</h2>
-    <ol class="steps">
-      <li><b>주문 파일을 모두 올립니다.</b> 여러 판매처 파일을 한 번에 올리고, 비밀번호가 걸린 파일은 비밀번호만 넣으면 됩니다. 열 이름은 자동으로 알아봅니다.</li>
-      <li><b>합포장 → 택배 업로드 파일을 받습니다.</b> 받는분·연락처·주소가 같은 주문은 한 상자로 묶고, 품목명은 "수면양말 (검정) x2 / 털모자"처럼 정리됩니다. 열 이름과 순서는 쓰시는 택배사 양식에 맞게 바꿀 수 있습니다.</li>
-      <li><b>택배사 결과 파일을 올리면 일괄발송 파일이 나옵니다.</b> 송장번호를 원래 주문번호마다 다시 펼쳐 줍니다.</li>
-    </ol>
-    <img class="shot" src="screenshot.png" alt="택배 송장 변환기 화면: 두 판매처 주문 22건이 12상자로 합포장된 결과">
-    <p style="color:var(--mute);font-size:14px">화면 예시: 스마트스토어(비밀번호 파일) + 쿠팡 주문 22건 → 12상자. 체험판에 아래 샘플 파일을 넣어 똑같이 해보실 수 있습니다.<br>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>주문 파일을 모두 올립니다</h3><p>여러 판매처 파일을 한 번에 올리고, 비밀번호가 걸린 파일은 비밀번호만 넣으면 됩니다. 열 이름은 자동으로 알아봅니다.</p></div>
+      <div class="card"><div class="num">2</div><h3>합포장 → 택배 업로드 파일</h3><p>받는분·연락처·주소가 같은 주문은 한 상자로 묶고, 품목명은 "수면양말 (검정) x2 / 털모자"처럼 정리됩니다. 열 이름과 순서는 쓰시는 택배사 양식에 맞게 바꿀 수 있습니다.</p></div>
+      <div class="card"><div class="num">3</div><h3>일괄발송 파일 만들기</h3><p>택배사 결과 파일을 올리면 송장번호를 원래 주문번호마다 다시 펼쳐 일괄발송 파일이 나옵니다.</p></div>
+    </div>
+    <details style="margin-top:22px"><summary>전체 화면 예시 보기</summary><img class="shot" src="screenshot.png" alt="택배 송장 변환기 전체 화면: 두 판매처 주문 22건이 12상자로 합포장된 결과"></details>
+    <p class="note" style="text-align:center">체험판에 아래 샘플 파일을 넣어 똑같이 해보실 수 있습니다.<br>
     샘플: <a href="samples/스마트스토어_주문_비번1234.xlsx">스마트스토어 주문(비밀번호 1234)</a> · <a href="samples/쿠팡_주문.xlsx">쿠팡 주문</a> (가짜 데이터)</p>
-  </section>
+  </div>
+</section>
 
-  <section id="price" class="price">
+<section id="price" class="price alt">
+  <div class="wrap">
     <h2>가격</h2>
     <div class="grid">
-      <div class="card"><h3>정식판</h3><div class="amt">10,000원 <small style="font-size:14px;color:var(--mute);font-weight:400">출시가</small></div>
+      <div class="card"><h3>정식판</h3><div class="amt">10,000원 <small>출시가</small></div>
         <ul><li>주문 건수 제한 없음</li><li>판매처 수 제한 없음</li><li>평생 사용, 월 구독 없음</li><li>윈도우·맥 브라우저에서 동작</li></ul>
-        <a class="btn main" href="#buy">구매하기</a></div>
-      <div class="card best"><h3>정식판 + 맞춤 세팅</h3><div class="amt">39,000원</div>
+        <a class="btn main" href="https://kmong.com/gig/960116">크몽에서 구매하기</a></div>
+      <div class="card best"><span class="badge">추천</span><h3>정식판 + 맞춤 세팅</h3><div class="amt">39,000원</div>
         <ul><li>정식판 포함</li><li>쓰시는 택배사 업로드 양식에 맞춰 설정</li><li>쓰시는 판매처 엑셀로 동작 확인</li><li>1주일 메시지 지원</li></ul>
-        <a class="btn main" href="#buy">구매하기</a></div>
+        <a class="btn main" href="https://kmong.com/gig/960116">크몽에서 구매하기</a></div>
       <div class="card"><h3>맞춤 자동화 개발</h3><div class="amt">150,000원~</div>
         <ul><li>재고·정산표 자동 정리 등 엑셀 반복 업무</li><li>작업 범위 확인 후 견적</li><li>보통 3~5일 안에 완성</li></ul>
-        <a class="btn sub" href="#buy">문의하기</a></div>
+        <a class="btn sub" href="https://kmong.com/gig/960116">크몽에서 문의하기</a></div>
     </div>
-    <p id="buy" style="color:var(--mute);font-size:14px;margin-top:14px">구매·문의: <a href="https://kmong.com/gig/960116">크몽에서 구매·문의하기</a> (크몽 안전결제)</p>
-  </section>
+    <p id="buy" class="note" style="margin-top:16px">결제는 크몽 안전결제로 진행됩니다. 구매 전 궁금한 점은 크몽 메시지로 물어보세요.</p>
+  </div>
+</section>
 
-  <section>
+<section>
+  <div class="wrap">
     <h2>자주 묻는 질문</h2>
     <details><summary>주문 정보(개인정보)가 어딘가로 전송되나요?</summary><p>아닙니다. 모든 처리는 내 컴퓨터의 브라우저 안에서 일어나고, 파일은 어떤 서버로도 업로드되지 않습니다. 인터넷 연결을 끊고 써도 동작합니다.</p></details>
     <details><summary>어떤 판매처·택배사를 지원하나요?</summary><p>열 이름을 자동으로 알아보므로 스마트스토어, 쿠팡을 비롯해 엑셀(xlsx·xls·csv)로 주문을 내려받는 대부분의 판매처에서 쓸 수 있습니다. 자동 인식이 틀리면 화면에서 열을 직접 고르면 됩니다. 택배사 업로드 양식은 열 이름과 순서를 자유롭게 설정할 수 있습니다. 3단계 일괄발송 파일은 스마트스토어 양식(상품주문번호·택배사·송장번호)을 기준으로 만들어지며, 다른 판매처 양식은 맞춤 세팅으로 맞춰 드립니다.</p></details>
     <details><summary>설치해야 하나요? 맥에서도 되나요?</summary><p>설치는 없습니다. 받은 HTML 파일을 크롬·엣지·사파리로 열면 됩니다.</p></details>
     <details><summary>판매처 계정이나 API 키를 넘겨야 하나요?</summary><p>필요 없습니다. 판매처에서 내려받은 엑셀만 있으면 됩니다.</p></details>
     <details><summary>체험판과 정식판의 차이는요?</summary><p>기능은 같고, 체험판은 한 번에 주문 20건까지만 처리합니다.</p></details>
-  </section>
-</div>
+  </div>
+</section>
+
+<div class="final"><div class="wrap">
+  <h2>먼저 20건으로 직접 해보세요</h2>
+  <p>체험판은 가입도 설치도 필요 없습니다. 마음에 들면 크몽에서 정식판을 받으세요.</p>
+  <div class="cta" style="justify-content:center"><a class="btn main" href="demo.html">무료 체험판 써보기</a></div>
+</div></div>
 <footer><div class="wrap"><a href="smartstore-excel-password.html">스마트스토어 주문 엑셀 비밀번호 푸는 법</a><br>택배 송장 변환기 · 스마트스토어, 쿠팡은 각 회사의 상표이며 이 도구는 해당 회사와 관계가 없습니다.</div></footer>
 </body>
 </html>
